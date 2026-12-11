@@ -10,7 +10,7 @@
         <version>3.5.0</version>
     </parent>
 
-    <groupId>com.einfra</groupId>
+    <groupId>einfra</groupId>
     <artifactId>einfra</artifactId>
     <version>1.0</version>
     <name>eInfra</name>
