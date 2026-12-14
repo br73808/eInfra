@@ -41,7 +41,7 @@ public abstract class Punim {
     public abstract String getLloji();
 
     public Long getId() {
-        retur id;
+        return id;
     }
 
     public String getPershkrimi(){
