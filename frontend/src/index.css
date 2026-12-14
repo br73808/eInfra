@@ -42,3 +42,54 @@ body {
   border: 1px solid #ddd;
   border-radius: 6px;
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f4f6f8;
+}
+
+form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.btn {
+  background-color: #1f3a5f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin-top: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.error {
+  color: #b00020;
+}
+
+.success {
+  color: #1e7e34;
+}
