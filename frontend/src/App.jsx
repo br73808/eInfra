@@ -1,4 +1,6 @@
 import {useState} from 'react'
+import FormaPunimit from './planifikimi/FormaPunimit' 
+
 
 function App() {
   const [faqja, setFaqja] = useState('punimet')
@@ -7,7 +9,7 @@ function App() {
   if (faqja === 'punimet'){
     content = <p>Lista e punimeve</p>
   } else {
-    content = <p>Forma e regjistrimit</p>
+    content = <FormaPunimit/>
   }
 
   return (
