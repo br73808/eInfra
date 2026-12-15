@@ -19,7 +19,7 @@ import einfra.data.planifikimi.SegmentRrugeRepository;
 import einfra.data.planifikimi.StatusiPunimit;
 
 @Service
-public class PunimService {
+public class PunimService implements PlanifikimiFacade {
 
     private final PunimRepository punimRepository;
     private final SegmentRrugeRepository segmentRepository;
@@ -138,6 +138,56 @@ public class PunimService {
         punim.setStatusi(StatusiPunimit.PERFUNDUAR);
         Punim iRuajtur = punimRepository.save(punim);
         return neDTO(iRuajtur);
+    }
+
+      @Override
+    public PunimDTO merrPunimin(Long id) {
+        Punim punim = punimRepository.findById(id).orElse(null);
+        if (punim == null) {
+            throw new IllegalArgumentException("Punimi nuk u gjet.");
+        }
+        return neDTO(punim);
+    }
+
+    @Override
+    public List<PunimDTO> merrPunimetESegmentit(Long segmentId) {
+        if (!segmentRepository.existsById(segmentId)) {
+            throw new IllegalArgumentException("Segmenti nuk ekziston.");
+        }
+
+        List<PunimDTO> rezultati = new ArrayList<>();
+        for (Punim punim : punimRepository.findBySegmentId(segmentId)) {
+            if (punim.getStatusi() == StatusiPunimit.I_DERGUAR || punim.getStatusi() == StatusiPunimit.I_APROVUAR) {
+                rezultati.add(neDTO(punim));
+            }
+        }
+        return rezultati;
+    }
+
+    @Override
+    @Transactional
+    public PunimDTO ndryshoStatusin(Long id, String statusiRi, Long koordinatorId) {
+        Punim punim = punimRepository.findById(id).orElse(null);
+        if (punim == null) {
+            throw new IllegalArgumentException("Punimi nuk u gjet.");
+        }
+        if (koordinatorId == null) {
+            throw new IllegalArgumentException("Koordinatori është i detyrueshëm.");
+        }
+        if (!"I_APROVUAR".equals(statusiRi) && !"I_REFUZUAR".equals(statusiRi)) {
+            throw new IllegalArgumentException("Statusi i ri duhet të jetë I_APROVUAR ose I_REFUZUAR.");
+        }
+
+        StatusiPunimit iRi = StatusiPunimit.valueOf(statusiRi);
+        if (!lejohetKalimi(punim.getStatusi(), iRi)) {
+            throw new IllegalArgumentException("Vetëm punimet e dërguara mund të aprovohen ose refuzohen.");
+        }
+
+        punim.setStatusi(iRi);
+        punim.setKoordinatorId(koordinatorId);
+        Punim iRuajtur = punimRepository.save(punim);
+        return neDTO(iRuajtur);
+
     }
 
 
