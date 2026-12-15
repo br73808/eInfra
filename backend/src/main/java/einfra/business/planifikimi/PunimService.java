@@ -16,6 +16,7 @@ import einfra.data.planifikimi.PunimRepository;
 import einfra.data.planifikimi.PunimSiperfaqesor;
 import einfra.data.planifikimi.SegmentRruge;
 import einfra.data.planifikimi.SegmentRrugeRepository;
+import einfra.data.planifikimi.StatusiPunimit;
 
 @Service
 public class PunimService {
@@ -92,6 +93,25 @@ public class PunimService {
                 throw new IllegalArgumentException("Sipërfaqja duhet të jetë më e madhe se zero.");
             }
         }
+    }
+
+    private boolean lejohetKalimi(StatusiPunimit nga, StatusiPunimit ne) {
+        if (nga == StatusiPunimit.DRAFT && ne == StatusiPunimit.I_DERGUAR){
+            return true;
+        }
+        if (nga == StatusiPunimit.I_DERGUAR && ne == StatusiPunimit.I_APROVUAR){
+            return true;
+        }
+        if (nga == StatusiPunimit.I_DERGUAR && ne == StatusiPunimit.I_REFUZUAR){
+            return true;
+        }
+        if (nga == StatusiPunimit.I_REFUZUAR && ne == StatusiPunimit.DRAFT){
+            return true;
+        }
+        if (nga == StatusiPunimit.I_APROVUAR && ne == StatusiPunimit.PERFUNDUAR){
+            return true;
+        }
+        return false;
     }
 
     private PunimDTO neDTO(Punim punim) {
