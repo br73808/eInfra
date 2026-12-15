@@ -67,6 +67,80 @@ public class PunimService {
         return rezultati;
     }
 
+    @Transactional 
+    public PunimDTO ndryshoPunim(Long id, PunimDTO te, Long institucionId){
+     Punim punim = punimRepository.findById(id).orElse(null);
+        if (punim == null || !punim.getInstitucion().getId().equals(institucionId)) {
+            throw new IllegalArgumentException("Punimi nuk u gjet.");
+        }
+        if (punim.getStatusi() != StatusiPunimit.DRAFT && punim.getStatusi() != StatusiPunimit.I_REFUZUAR) {
+            throw new IllegalArgumentException("Punimi mund të ndryshohet vetëm kur është DRAFT ose I_REFUZUAR.");
+        }
+        if (!punim.getLloji().equals(te.getLloji())) {
+            throw new IllegalArgumentException("Lloji i punimit nuk mund të ndryshohet.");
+        }
+
+
+    validoTeDhenat(te);
+
+        punim.setPershkrimi(te.getPershkrimi());
+        punim.setDataFillimit(te.getDataFillimit());
+        punim.setDataPerfundimit(te.getDataPerfundimit());
+        punim.setSegment(segmentRepository.findById(te.getSegmentId()).orElse(null));
+
+        if (punim instanceof PunimNentokesor) {
+            PunimNentokesor nentokesor = (PunimNentokesor) punim;
+            nentokesor.setLlojiInstalimit(te.getLlojiInstalimit());
+            nentokesor.setThellesia(te.getThellesia());
+        } else if (punim instanceof PunimSiperfaqesor) {
+            PunimSiperfaqesor siperfaqesor = (PunimSiperfaqesor) punim;
+            siperfaqesor.setLlojiShtreses(te.getLlojiShtreses());
+            siperfaqesor.setSiperfaqja(te.getSiperfaqja());
+        }
+
+        if (lejohetKalimi(punim.getStatusi(), StatusiPunimit.DRAFT)) {
+            punim.setStatusi(StatusiPunimit.DRAFT);
+        }
+
+        Punim iRuajtur = punimRepository.save(punim);
+        return neDTO(iRuajtur);
+    }
+
+    @Transactional 
+    public PunimDTO dergoPerAprovim(Long id, Long institucionId){
+        Punim punim = punimRepository.findById(id).orElse(null);
+        if (punim == null || !punim.getInstitucion().getId().equals(institucionId)){
+            throw new IllegalArgumentException("Punimi nuk u gjet.");
+        }
+        if (!lejohetKalimi(punim.getStatusi(), StatusiPunimit.I_DERGUAR)){
+            throw new IllegalArgumentException("Vetëm punimet DRAFT mund të dërgohen për aprovim.");
+        }
+
+        punim.setStatusi(StatusiPunimit.I_DERGUAR);
+        Punim iRuajtur = punimRepository.save(punim);
+        return neDTO(iRuajtur);
+    }
+
+    @Transactional 
+    public PunimDTO shenoPerfunduar(Long id, Long institucionId){
+        Punim punim = punimRepository.findById(id).orElse(null);
+        if (punim == null || !punim.getInstitucion().getId().equals(institucionId)){
+            throw new IllegalArgumentException("Punimi nuk u gjet.");
+        }
+        if (!lejohetKalimi(punim.getStatusi(), StatusiPunimit.PERFUNDUAR)){
+            throw new IllegalArgumentException("Vetëm punimet e aprovuara mund të shënohen të përfunduara.");
+
+        }
+        if (LocalDate.now().isBefore(punim.getDataFillimit())){
+            throw new IllegalArgumentException("Punimi ende nuk ka filluar.");
+        }
+
+        punim.setStatusi(StatusiPunimit.PERFUNDUAR);
+        Punim iRuajtur = punimRepository.save(punim);
+        return neDTO(iRuajtur);
+    }
+
+
     private void validoTeDhenat(PunimDTO te){
         if (te.getSegmentId() == null || !segmentRepository.existsById(te.getSegmentId())) {
             throw new IllegalArgumentException("Segmenti nuk ekziston.");
