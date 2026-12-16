@@ -19,25 +19,25 @@ body {
   margin: 4px 0 0;
 }
 
-.nav{
-  background-color: white;
-  padding: 10px 24px;
-  border-bottom: 1px solid #ddd;
-}
-
 .nav button {
-  background-color: #1f3a5f;
-  color: white;
-  border: none;
+  background-color: white;
+  color: #1f3a5f;
+  border: 1px solid #1f3a5f;
   padding: 8px 16px;
   margin-right: 8px;
   border-radius: 4px;
   cursor: pointer;
 }
 
+.nav button.aktiv {
+  background-color: #1f3a5f;
+  color: white;
+}
+
 .content {
   background-color: white;
-  margin: 24px;
+  max-width: 1000px;
+  margin: 24px auto;
   padding: 20px;
   border: 1px solid #ddd;
   border-radius: 6px;
@@ -119,4 +119,13 @@ form textarea {
 
 .PERFUNDUAR {
   background-color: #1f3a5f;
+}
+
+.content h2 {
+  margin-top: 0;
+  color: #1f3a5f;
+}
+
+form {
+  max-width: 520px;
 }

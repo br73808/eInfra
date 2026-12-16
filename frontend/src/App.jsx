@@ -12,6 +12,14 @@ function App() {
   } else {
     content = <FormaPunimit/>
   }
+  
+  let klasaPunimet = ''
+  let klasaRegjistro = ''
+  if (faqja === 'punimet') {
+    klasaPunimet = 'aktiv'
+  } else {
+    klasaRegjistro = 'aktiv'
+  }
 
   return (
     <div>
@@ -21,8 +29,8 @@ function App() {
       </header>
 
       <nav className="nav">
-        <button onClick={() => setFaqja('punimet')}>Punimet</button>
-        <button onClick={() => setFaqja('regjistro')}>Regjistro punim</button>
+                <button className={klasaPunimet} onClick={() => setFaqja('punimet')}>Punimet</button>
+        <button className={klasaRegjistro} onClick={() => setFaqja('regjistro')}>Regjistro punim</button>
       </nav>
 
       <main className="content">
