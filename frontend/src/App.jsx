@@ -8,7 +8,7 @@ function App() {
 
   let content
   if (faqja === 'punimet'){
-    content = <p>ListaPunimeve</p>
+    content = <ListaPunimeve/>
   } else {
     content = <FormaPunimit/>
   }
