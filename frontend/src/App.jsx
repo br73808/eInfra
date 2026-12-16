@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import FormaPunimit from './planifikimi/FormaPunimit' 
+import ListaPunimeve from './planifikimi/ListaPunimeve'
 
 
 function App() {
@@ -7,7 +8,7 @@ function App() {
 
   let content
   if (faqja === 'punimet'){
-    content = <p>Lista e punimeve</p>
+    content = <p>ListaPunimeve</p>
   } else {
     content = <FormaPunimit/>
   }

@@ -93,3 +93,30 @@ form textarea {
 .success {
   color: #1e7e34;
 }
+
+.statusi {
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: white;
+}
+
+.DRAFT {
+  background-color: gray;
+}
+
+.I_DERGUAR {
+  background-color: #d48806;
+}
+
+.I_APROVUAR {
+  background-color: #1e7e34;
+}
+
+.I_REFUZUAR {
+  background-color: #b00020;
+}
+
+.PERFUNDUAR {
+  background-color: #1f3a5f;
+}
