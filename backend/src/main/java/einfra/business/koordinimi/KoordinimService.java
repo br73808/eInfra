@@ -107,6 +107,61 @@ public class KoordinimService {
         return neDTO(iRuajtur);
     }
 
+        @Transactional
+    public void aprovoPunimin(Long punimId, Long koordinatorId) {
+        if (koordinatorId == null || !koordinatorRepository.existsById(koordinatorId)) {
+            throw new IllegalArgumentException("Koordinatori nuk ekziston.");
+        }
+
+        List<Konflikt> konfliktet = konfliktRepository.findByPunimIdsContaining(punimId);
+        for (Konflikt k : konfliktet) {
+            if (k.getStatusi() == StatusiKonfliktit.I_ZBULUAR) {
+                throw new IllegalArgumentException("Punimi ka konflikte që ende nuk janë marrë në shqyrtim.");
+            }
+        }
+
+        PunimDTO punimi = planifikimi.ndryshoStatusin(punimId, "I_APROVUAR", koordinatorId);
+
+        for (Konflikt k : konfliktet) {
+            if (k.getStatusi() == StatusiKonfliktit.NE_SHQYRTIM) {
+                k.setStatusi(StatusiKonfliktit.I_ZGJIDHUR);
+                konfliktRepository.save(k);
+            }
+        }
+
+        njoftimService.dergo(punimi.getInstitucionId(),
+                "Punimi " + punimId + " u aprovua.", null);
+    }
+
+    @Transactional
+    public void refuzoPunimin(Long punimId, String arsyeja, Long koordinatorId) {
+        if (koordinatorId == null || !koordinatorRepository.existsById(koordinatorId)) {
+            throw new IllegalArgumentException("Koordinatori nuk ekziston.");
+        }
+        if (arsyeja == null || arsyeja.isBlank()) {
+            throw new IllegalArgumentException("Arsyeja e refuzimit është e detyrueshme.");
+        }
+
+        List<Konflikt> konfliktet = konfliktRepository.findByPunimIdsContaining(punimId);
+        for (Konflikt k : konfliktet) {
+            if (k.getStatusi() == StatusiKonfliktit.I_ZBULUAR) {
+                throw new IllegalArgumentException("Punimi ka konflikte që ende nuk janë marrë në shqyrtim.");
+            }
+        }
+
+        PunimDTO punimi = planifikimi.ndryshoStatusin(punimId, "I_REFUZUAR", koordinatorId);
+
+        for (Konflikt k : konfliktet) {
+            if (k.getStatusi() == StatusiKonfliktit.NE_SHQYRTIM) {
+                k.setStatusi(StatusiKonfliktit.I_ZGJIDHUR);
+                konfliktRepository.save(k);
+            }
+        }
+
+        njoftimService.dergo(punimi.getInstitucionId(),
+                "Punimi " + punimId + " u refuzua. Arsyeja: " + arsyeja, null);
+    }
+
     private boolean mbivendosen(PunimDTO a, PunimDTO b) {
         return !a.getDataFillimit().isAfter(b.getDataPerfundimit())
                 && !b.getDataFillimit().isAfter(a.getDataPerfundimit());
