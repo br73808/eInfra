@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Kycja from './perbashket/Kycja'
 import FormaPunimit from './planifikimi/FormaPunimit'
 import ListaPunimeve from './planifikimi/ListaPunimeve'
+import Njoftimet from './koordinimi/Njoftimet'
 
 function App() {
   const [perdoruesi, setPerdoruesi] = useState(JSON.parse(localStorage.getItem('perdoruesi')))
@@ -20,16 +21,23 @@ function App() {
   let content
   if (faqja === 'punimet') {
     content = <ListaPunimeve />
-  } else {
+  } else if (faqja === 'regjistro') {
     content = <FormaPunimit />
+  } else if (faqja === 'njoftimet') {
+    content = <Njoftimet />
   }
 
   let klasaPunimet = ''
   let klasaRegjistro = ''
+  let klasaNjoftimet = ''
   if (faqja === 'punimet') {
     klasaPunimet = 'aktiv'
-  } else {
+  }
+  if (faqja === 'regjistro') {
     klasaRegjistro = 'aktiv'
+  }
+  if (faqja === 'njoftimet') {
+    klasaNjoftimet = 'aktiv'
   }
 
   let menyja
@@ -38,6 +46,7 @@ function App() {
       <div>
         <button className={klasaPunimet} onClick={() => setFaqja('punimet')}>Punimet</button>
         <button className={klasaRegjistro} onClick={() => setFaqja('regjistro')}>Regjistro punim</button>
+        <button className={klasaNjoftimet} onClick={() => setFaqja('njoftimet')}>Njoftimet</button>
       </div>
     )
   } else {
