@@ -198,3 +198,13 @@ form {
 .i-palexuar p {
   font-weight: bold;
 }
+
+.btn-tabele {
+  margin-top: 0;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.kycja .error {
+  color: #b00020;
+}
