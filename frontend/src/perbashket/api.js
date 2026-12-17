@@ -1,9 +1,19 @@
 const API_URL = 'http://localhost:8080/api'
 
 export async function thirrApi(rruga, opsionet = {}) {
+  const headers = { 'Content-Type': 'application/json' }
+
+  const perdoruesi = JSON.parse(localStorage.getItem('perdoruesi'))
+  if (perdoruesi && perdoruesi.institucionId) {
+    headers['X-Institucion-Id'] = perdoruesi.institucionId
+  }
+  if (perdoruesi && perdoruesi.koordinatorId) {
+    headers['X-Koordinator-Id'] = perdoruesi.koordinatorId
+  }
+
   const pergjigjja = await fetch(`${API_URL}${rruga}`, {
-    headers: { 'Content-Type': 'application/json' },
     ...opsionet,
+    headers: headers,
   })
 
   if (!pergjigjja.ok) {
