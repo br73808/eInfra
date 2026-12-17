@@ -1,18 +1,29 @@
-import {useState} from 'react'
-import FormaPunimit from './planifikimi/FormaPunimit' 
+import { useState } from 'react'
+import Kycja from './perbashket/Kycja'
+import FormaPunimit from './planifikimi/FormaPunimit'
 import ListaPunimeve from './planifikimi/ListaPunimeve'
 
-
 function App() {
+  const [perdoruesi, setPerdoruesi] = useState(JSON.parse(localStorage.getItem('perdoruesi')))
   const [faqja, setFaqja] = useState('punimet')
 
-  let content
-  if (faqja === 'punimet'){
-    content = <ListaPunimeve/>
-  } else {
-    content = <FormaPunimit/>
+  function dil() {
+    localStorage.removeItem('perdoruesi')
+    setPerdoruesi(null)
+    setFaqja('punimet')
   }
-  
+
+  if (perdoruesi === null) {
+    return <Kycja onKycja={setPerdoruesi} />
+  }
+
+  let content
+  if (faqja === 'punimet') {
+    content = <ListaPunimeve />
+  } else {
+    content = <FormaPunimit />
+  }
+
   let klasaPunimet = ''
   let klasaRegjistro = ''
   if (faqja === 'punimet') {
@@ -21,22 +32,40 @@ function App() {
     klasaRegjistro = 'aktiv'
   }
 
+  let menyja
+  if (perdoruesi.roli === 'INSTITUCION') {
+    menyja = (
+      <div>
+        <button className={klasaPunimet} onClick={() => setFaqja('punimet')}>Punimet</button>
+        <button className={klasaRegjistro} onClick={() => setFaqja('regjistro')}>Regjistro punim</button>
+      </div>
+    )
+  } else {
+    menyja = (
+      <div>
+        <button className={klasaPunimet} onClick={() => setFaqja('punimet')}>Punimet</button>
+      </div>
+    )
+  }
+
   return (
     <div>
       <header className="header">
-       <h1>eInfra</h1>
-       <p>Sistemi për koordinimin e punimeve infrastrukturore</p>
+        <div className="perdoruesi">
+          <span>{perdoruesi.email}</span>
+          <button onClick={dil}>Dil</button>
+        </div>
+        <h1>eInfra</h1>
+        <p>Sistemi për koordinimin e punimeve infrastrukturore</p>
       </header>
 
       <nav className="nav">
-                <button className={klasaPunimet} onClick={() => setFaqja('punimet')}>Punimet</button>
-        <button className={klasaRegjistro} onClick={() => setFaqja('regjistro')}>Regjistro punim</button>
+        {menyja}
       </nav>
 
       <main className="content">
         {content}
       </main>
-    
     </div>
   )
 }

@@ -153,3 +153,24 @@ form {
 .kycja .btn {
   width: 100%;
 }
+
+.nav {
+  background-color: white;
+  padding: 10px 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+.header .perdoruesi {
+  float: right;
+  margin-top: 8px;
+}
+
+.header .perdoruesi button {
+  margin-left: 12px;
+  background-color: white;
+  color: #1f3a5f;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
