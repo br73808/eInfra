@@ -230,3 +230,42 @@ form {
 .shqyrtimi h3 {
   color: #1f3a5f;
 }
+
+.kartela {
+  display: inline-block;
+  width: 150px;
+  margin: 0 10px 20px 0;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-left: 5px solid gray;
+  border-radius: 6px;
+  background-color: white;
+}
+
+.kartela span {
+  display: block;
+  color: #555;
+  font-size: 14px;
+}
+
+.kartela .numri {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.kartela-derguar {
+  border-left-color: #d48806;
+}
+
+.kartela-aprovuar {
+  border-left-color: #1e7e34;
+}
+
+.kartela-refuzuar {
+  border-left-color: #b00020;
+}
+
+.kartela-perfunduar {
+  border-left-color: #1f3a5f;
+}

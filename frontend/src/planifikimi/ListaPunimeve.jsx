@@ -50,6 +50,29 @@ function ListaPunimeve() {
     titulli = 'Të gjitha punimet'
   }
 
+    let draft = 0
+  let teDerguara = 0
+  let teAprovuara = 0
+  let teRefuzuara = 0
+  let tePerfunduara = 0
+  for (const punimi of punimet) {
+    if (punimi.statusi === 'DRAFT') {
+      draft = draft + 1
+    }
+    if (punimi.statusi === 'I_DERGUAR') {
+      teDerguara = teDerguara + 1
+    }
+    if (punimi.statusi === 'I_APROVUAR') {
+      teAprovuara = teAprovuara + 1
+    }
+    if (punimi.statusi === 'I_REFUZUAR') {
+      teRefuzuara = teRefuzuara + 1
+    }
+    if (punimi.statusi === 'PERFUNDUAR') {
+      tePerfunduara = tePerfunduara + 1
+    }
+  }
+
   let tabela
   if (punimet.length === 0) {
     tabela = <p>Nuk ka punime të regjistruara.</p>
@@ -111,6 +134,28 @@ function ListaPunimeve() {
       <h2>{titulli}</h2>
       <p className="success">{mesazhi}</p>
       <p className="error">{gabimi}</p>
+            <div className="kartelat">
+        <div className="kartela kartela-draft">
+          <span className="numri">{draft}</span>
+          <span>Draft</span>
+        </div>
+        <div className="kartela kartela-derguar">
+          <span className="numri">{teDerguara}</span>
+          <span>Të dërguara</span>
+        </div>
+        <div className="kartela kartela-aprovuar">
+          <span className="numri">{teAprovuara}</span>
+          <span>Të aprovuara</span>
+        </div>
+        <div className="kartela kartela-refuzuar">
+          <span className="numri">{teRefuzuara}</span>
+          <span>Të refuzuara</span>
+        </div>
+        <div className="kartela kartela-perfunduar">
+          <span className="numri">{tePerfunduara}</span>
+          <span>Të përfunduara</span>
+        </div>
+      </div>
       {tabela}
     </div>
   )
