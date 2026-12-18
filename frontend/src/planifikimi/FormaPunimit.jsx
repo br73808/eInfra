@@ -1,20 +1,35 @@
 import { useState } from 'react'
 import { thirrApi } from '../perbashket/api'
 
-function FormaPunimit() {
-  const [pershkrimi, setPershkrimi] = useState('')
-  const [lloji, setLloji] = useState('NENTOKESOR')
-  const [segmentId, setSegmentId] = useState('')
-  const [dataFillimit, setDataFillimit] = useState('')
-  const [dataPerfundimit, setDataPerfundimit] = useState('')
-  const [llojiInstalimit, setLlojiInstalimit] = useState('')
-  const [thellesia, setThellesia] = useState('')
-  const [llojiShtreses, setLlojiShtreses] = useState('')
-  const [siperfaqja, setSiperfaqja] = useState('')
+function FormaPunimit({ punimi, onMbyll }) {
+  let fillestar = {
+    pershkrimi: '',
+    lloji: 'NENTOKESOR',
+    segmentId: '',
+    dataFillimit: '',
+    dataPerfundimit: '',
+    llojiInstalimit: '',
+    thellesia: '',
+    llojiShtreses: '',
+    siperfaqja: '',
+  }
+  if (punimi) {
+    fillestar = punimi
+  }
+
+  const [pershkrimi, setPershkrimi] = useState(fillestar.pershkrimi || '')
+  const [lloji, setLloji] = useState(fillestar.lloji)
+  const [segmentId, setSegmentId] = useState(fillestar.segmentId || '')
+  const [dataFillimit, setDataFillimit] = useState(fillestar.dataFillimit || '')
+  const [dataPerfundimit, setDataPerfundimit] = useState(fillestar.dataPerfundimit || '')
+  const [llojiInstalimit, setLlojiInstalimit] = useState(fillestar.llojiInstalimit || '')
+  const [thellesia, setThellesia] = useState(fillestar.thellesia || '')
+  const [llojiShtreses, setLlojiShtreses] = useState(fillestar.llojiShtreses || '')
+  const [siperfaqja, setSiperfaqja] = useState(fillestar.siperfaqja || '')
   const [mesazhi, setMesazhi] = useState('')
   const [gabimi, setGabimi] = useState('')
 
-  async function regjistro(e) {
+  async function ruaj(e) {
     e.preventDefault()
     setMesazhi('')
     setGabimi('')
@@ -24,7 +39,7 @@ function FormaPunimit() {
       return
     }
 
-    const punimi = {
+    const teDhenat = {
       pershkrimi: pershkrimi,
       lloji: lloji,
       segmentId: segmentId,
@@ -37,22 +52,43 @@ function FormaPunimit() {
     }
 
     try {
-      await thirrApi('/punimet', {
-        method: 'POST',
-        body: JSON.stringify(punimi),
-      })
-      setMesazhi('Punimi u regjistrua me sukses.')
-      setPershkrimi('')
-      setSegmentId('')
-      setDataFillimit('')
-      setDataPerfundimit('')
-      setLlojiInstalimit('')
-      setThellesia('')
-      setLlojiShtreses('')
-      setSiperfaqja('')
+      if (punimi) {
+        await thirrApi('/punimet/' + punimi.id, {
+          method: 'PUT',
+          body: JSON.stringify(teDhenat),
+        })
+        onMbyll()
+      } else {
+        await thirrApi('/punimet', {
+          method: 'POST',
+          body: JSON.stringify(teDhenat),
+        })
+        setMesazhi('Punimi u regjistrua me sukses.')
+        setPershkrimi('')
+        setSegmentId('')
+        setDataFillimit('')
+        setDataPerfundimit('')
+        setLlojiInstalimit('')
+        setThellesia('')
+        setLlojiShtreses('')
+        setSiperfaqja('')
+      }
     } catch (err) {
       setGabimi(err.message)
     }
+  }
+
+  let titulli = 'Regjistro punim'
+  let tekstiButonit = 'Regjistro punimin'
+  let llojiIPandryshueshem = false
+  let butoniAnulo = null
+  if (punimi) {
+    titulli = 'Ndrysho punimin ' + punimi.id
+    tekstiButonit = 'Ruaj ndryshimet'
+    llojiIPandryshueshem = true
+    butoniAnulo = (
+      <button type="button" className="btn btn-anulo" onClick={onMbyll}>Anulo</button>
+    )
   }
 
   let fushatELlojit
@@ -101,8 +137,8 @@ function FormaPunimit() {
   }
 
   return (
-    <form onSubmit={regjistro}>
-      <h2>Regjistro punim</h2>
+    <form onSubmit={ruaj}>
+      <h2>{titulli}</h2>
 
       <fieldset>
         <legend>Të dhënat e punimit</legend>
@@ -117,7 +153,11 @@ function FormaPunimit() {
         />
 
         <label>Lloji i punimit *</label>
-        <select value={lloji} onChange={(e) => setLloji(e.target.value)}>
+        <select
+          value={lloji}
+          onChange={(e) => setLloji(e.target.value)}
+          disabled={llojiIPandryshueshem}
+        >
           <option value="NENTOKESOR">Nëntokësor</option>
           <option value="SIPERFAQESOR">Sipërfaqësor</option>
         </select>
@@ -154,7 +194,8 @@ function FormaPunimit() {
 
       {fushatELlojit}
 
-      <button type="submit" className="btn">Regjistro punimin</button>
+      <button type="submit" className="btn">{tekstiButonit}</button>
+      {butoniAnulo}
 
       <p className="success">{mesazhi}</p>
       <p className="error">{gabimi}</p>

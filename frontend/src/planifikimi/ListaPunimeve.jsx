@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { thirrApi } from '../perbashket/api'
+import FormaPunimit from './FormaPunimit' 
 
 function ListaPunimeve() {
   const [punimet, setPunimet] = useState([])
   const [mesazhi, setMesazhi] = useState('')
   const [gabimi, setGabimi] = useState('')
+  const [neNdryshim, setNeNdryshim] = useState(null)
 
   const perdoruesi = JSON.parse(localStorage.getItem('perdoruesi'))
 
@@ -43,6 +45,15 @@ function ListaPunimeve() {
     } catch (err) {
       setGabimi(err.message)
     }
+  }
+
+    function mbyllNdryshimin() {
+    setNeNdryshim(null)
+    ngarko()
+  }
+
+  if (neNdryshim !== null) {
+    return <FormaPunimit punimi={neNdryshim} onMbyll={mbyllNdryshimin} />
   }
 
   let titulli = 'Punimet e mia'
@@ -105,6 +116,13 @@ function ListaPunimeve() {
               veprimi = (
                 <button className="btn btn-tabele" onClick={() => perfundo(punimi.id)}>
                   Përfundo
+                </button>
+              )
+            }
+            if (perdoruesi.roli === 'INSTITUCION' && punimi.statusi === 'I_REFUZUAR') {
+              veprimi = (
+                <button className="btn btn-tabele" onClick={() => setNeNdryshim(punimi)}>
+                  Ndrysho
                 </button>
               )
             }
