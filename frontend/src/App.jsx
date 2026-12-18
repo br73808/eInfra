@@ -5,6 +5,7 @@ import ListaPunimeve from './planifikimi/ListaPunimeve'
 import Njoftimet from './koordinimi/Njoftimet'
 
 import PaneliKoordinatorit from './koordinimi/PaneliKoordinatorit'
+import Rregullat from './koordinimi/Rregullat'
 
 function App() {
   const [perdoruesi, setPerdoruesi] = useState(JSON.parse(localStorage.getItem('perdoruesi')))
@@ -29,6 +30,8 @@ function App() {
     content = <Njoftimet />
   } else if (faqja === 'paneli') {
     content = <PaneliKoordinatorit />
+  } else if (faqja === 'rregullat') {
+    content = <Rregullat />
   }
 
   let klasaPunimet = ''
@@ -49,6 +52,11 @@ function App() {
     klasaPaneli = 'aktiv'
   }
 
+  let klasaRregullat = ''
+  if (faqja === 'rregullat') {
+    klasaRregullat = 'aktiv'
+  }
+
   let menyja
   if (perdoruesi.roli === 'INSTITUCION') {
     menyja = (
@@ -63,6 +71,7 @@ function App() {
       <div>
         <button className={klasaPaneli} onClick={() => setFaqja('paneli')}>Paneli i koordinatorit</button>
         <button className={klasaPunimet} onClick={() => setFaqja('punimet')}>Punimet</button>
+        <button className={klasaRregullat} onClick={() => setFaqja('rregullat')}>Rregullat</button>
       </div>
     )
   }
