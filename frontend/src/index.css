@@ -289,3 +289,27 @@ form textarea:focus {
   border-color: #1f3a5f;
   outline: none;
 }
+
+.vendimi {
+  margin-top: 20px;
+  max-width: 520px;
+}
+
+.vendimi label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.vendimi textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.btn-refuzo {
+  background-color: #b00020;
+}

@@ -7,6 +7,7 @@ function PaneliKoordinatorit() {
   const [konfliktet, setKonfliktet] = useState([])
   const [mesazhi, setMesazhi] = useState('')
   const [gabimi, setGabimi] = useState('')
+  const [arsyeja, setArsyeja] = useState('')
 
   async function ngarko() {
     try {
@@ -45,6 +46,42 @@ function PaneliKoordinatorit() {
     try {
       await thirrApi('/koordinimi/konfliktet/' + konflikti.id + '/hap', { method: 'POST' })
       shqyrto(zgjedhuri)
+    } catch (err) {
+      setGabimi(err.message)
+    }
+  }
+
+    async function aprovo() {
+    setMesazhi('')
+    setGabimi('')
+    try {
+      await thirrApi('/koordinimi/punimet/' + zgjedhuri.id + '/aprovo', { method: 'POST' })
+      setMesazhi('Punimi ' + zgjedhuri.id + ' u aprovua.')
+      setZgjedhuri(null)
+      setKonfliktet([])
+      ngarko()
+    } catch (err) {
+      setGabimi(err.message)
+    }
+  }
+
+  async function refuzo() {
+    setMesazhi('')
+    setGabimi('')
+    if (arsyeja.trim() === '') {
+      setGabimi('Shkruani arsyen e refuzimit.')
+      return
+    }
+    try {
+      await thirrApi('/koordinimi/punimet/' + zgjedhuri.id + '/refuzo', {
+        method: 'POST',
+        body: arsyeja,
+      })
+      setMesazhi('Punimi ' + zgjedhuri.id + ' u refuzua.')
+      setZgjedhuri(null)
+      setKonfliktet([])
+      setArsyeja('')
+      ngarko()
     } catch (err) {
       setGabimi(err.message)
     }
@@ -141,6 +178,20 @@ function PaneliKoordinatorit() {
       <div className="shqyrtimi">
         <h3>Shqyrtimi i punimit {zgjedhuri.id}: {zgjedhuri.pershkrimi}</h3>
         {tabelaKonflikteve}
+        
+        <div className="vendimi">
+          <h3>Vendimi</h3>
+          <button className="btn" onClick={aprovo}>Aprovo</button>
+
+          <label>Arsyeja e refuzimit</label>
+          <textarea
+            rows="2"
+            value={arsyeja}
+            onChange={(e) => setArsyeja(e.target.value)}
+            placeholder="p.sh. Datat përplasen me punimet e ujësjellësit"
+          />
+          <button className="btn btn-refuzo" onClick={refuzo}>Refuzo</button>
+        </div>
       </div>
     )
   }
