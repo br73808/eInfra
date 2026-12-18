@@ -313,3 +313,11 @@ form textarea:focus {
 .btn-refuzo {
   background-color: #b00020;
 }
+
+.rregull-aktiv {
+  background-color: #1e7e34;
+}
+
+.rregull-joaktiv {
+  background-color: gray;
+}
