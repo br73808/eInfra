@@ -46,6 +46,7 @@ function Kycja({ onKycja }) {
 
         <button type="submit" className="btn">Kyçu</button>
         <p className="error">{gabimi}</p>
+        <p className="shenim">Llogaritë e institucioneve dhe të koordinatorëve krijohen nga administratori i sistemit.</p>
       </form>
     </div>
   )
