@@ -42,6 +42,14 @@ function FormaPunimit() {
         body: JSON.stringify(punimi),
       })
       setMesazhi('Punimi u regjistrua me sukses.')
+      setPershkrimi('')
+      setSegmentId('')
+      setDataFillimit('')
+      setDataPerfundimit('')
+      setLlojiInstalimit('')
+      setThellesia('')
+      setLlojiShtreses('')
+      setSiperfaqja('')
     } catch (err) {
       setGabimi(err.message)
     }
@@ -50,37 +58,45 @@ function FormaPunimit() {
   let fushatELlojit
   if (lloji === 'NENTOKESOR') {
     fushatELlojit = (
-      <div>
+      <fieldset>
+        <legend>Detajet e punimit nëntokësor</legend>
         <label>Lloji i instalimit</label>
         <input
           value={llojiInstalimit}
           onChange={(e) => setLlojiInstalimit(e.target.value)}
-          placeholder="p.sh. gypa uji"
+          placeholder="p.sh. gypa uji, kabllo elektrike"
         />
-        <label>Thellësia (m)</label>
+        <label>Thellësia (m) *</label>
         <input
           type="number"
+          step="0.1"
+          min="0.1"
           value={thellesia}
           onChange={(e) => setThellesia(e.target.value)}
+          required
         />
-      </div>
+      </fieldset>
     )
   } else {
     fushatELlojit = (
-      <div>
+      <fieldset>
+        <legend>Detajet e punimit sipërfaqësor</legend>
         <label>Lloji i shtresës</label>
         <input
           value={llojiShtreses}
           onChange={(e) => setLlojiShtreses(e.target.value)}
-          placeholder="p.sh. asfalt"
+          placeholder="p.sh. asfalt, trotuar"
         />
-        <label>Sipërfaqja (m²)</label>
+        <label>Sipërfaqja (m²) *</label>
         <input
           type="number"
+          step="0.1"
+          min="0.1"
           value={siperfaqja}
           onChange={(e) => setSiperfaqja(e.target.value)}
+          required
         />
-      </div>
+      </fieldset>
     )
   }
 
@@ -88,47 +104,62 @@ function FormaPunimit() {
     <form onSubmit={regjistro}>
       <h2>Regjistro punim</h2>
 
-      <label>Përshkrimi</label>
-      <textarea
-        value={pershkrimi}
-        onChange={(e) => setPershkrimi(e.target.value)}
-      />
+      <fieldset>
+        <legend>Të dhënat e punimit</legend>
 
-      <label>Lloji i punimit</label>
-      <select value={lloji} onChange={(e) => setLloji(e.target.value)}>
-        <option value="NENTOKESOR">Nëntokësor</option>
-        <option value="SIPERFAQESOR">Sipërfaqësor</option>
-      </select>
+        <label>Përshkrimi *</label>
+        <textarea
+          rows="3"
+          value={pershkrimi}
+          onChange={(e) => setPershkrimi(e.target.value)}
+          placeholder="p.sh. Zëvendësimi i gypave të ujit"
+          required
+        />
 
-      <label>Segmenti (ID)</label>
-      <input
-        type="number"
-        value={segmentId}
-        onChange={(e) => setSegmentId(e.target.value)}
-      />
+        <label>Lloji i punimit *</label>
+        <select value={lloji} onChange={(e) => setLloji(e.target.value)}>
+          <option value="NENTOKESOR">Nëntokësor</option>
+          <option value="SIPERFAQESOR">Sipërfaqësor</option>
+        </select>
 
-      <label>Data e fillimit</label>
-      <input
-      type="date"
-      value={dataFillimit}
-      onChange={(e) => setDataFillimit(e.target.value)}
-      />
+        <label>Segmenti (ID) *</label>
+        <input
+          type="number"
+          min="1"
+          value={segmentId}
+          onChange={(e) => setSegmentId(e.target.value)}
+          required
+        />
+      </fieldset>
 
-      <label>Data e përfundimit</label>
-      <input 
-      type="date"
-      value={dataPerfundimit}
-      onChange={(e) => setDataPerfundimit(e.target.value)}
-      />
+      <fieldset>
+        <legend>Periudha</legend>
+
+        <label>Data e fillimit *</label>
+        <input
+          type="date"
+          value={dataFillimit}
+          onChange={(e) => setDataFillimit(e.target.value)}
+          required
+        />
+
+        <label>Data e përfundimit *</label>
+        <input
+          type="date"
+          value={dataPerfundimit}
+          onChange={(e) => setDataPerfundimit(e.target.value)}
+          required
+        />
+      </fieldset>
 
       {fushatELlojit}
 
-      <button type="submit" className="btn">Regjistro</button>
+      <button type="submit" className="btn">Regjistro punimin</button>
 
       <p className="success">{mesazhi}</p>
       <p className="error">{gabimi}</p>
-      </form>
+    </form>
   )
 }
 
-export default FormaPunimit 
+export default FormaPunimit
