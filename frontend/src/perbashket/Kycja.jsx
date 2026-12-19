@@ -24,7 +24,7 @@ function Kycja({ onKycja }) {
 
   return (
     <div className="kycja">
-      <h1>eInfra</h1>
+            <img src="/images/logo.png" alt="eInfra" className="kycja-logo" />
       <p>Sistemi për koordinimin e punimeve infrastrukturore</p>
 
       <form onSubmit={kycu}>

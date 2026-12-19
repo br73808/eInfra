@@ -83,7 +83,7 @@ function App() {
           <span>{perdoruesi.email}</span>
           <button onClick={dil}>Dil</button>
         </div>
-        <h1>eInfra</h1>
+        <img src="/images/logo-bardhe.png" alt="eInfra" className="logo" />
         <p>Sistemi për koordinimin e punimeve infrastrukturore</p>
       </header>
 

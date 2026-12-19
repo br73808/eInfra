@@ -384,3 +384,13 @@ tbody tr:hover {
   background-color: #b8c2cf;
   cursor: not-allowed;
 }
+
+.logo {
+  height: 56px;
+}
+
+.kycja-logo {
+  display: block;
+  width: 160px;
+  margin: 0 auto 8px;
+}
