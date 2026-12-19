@@ -379,3 +379,8 @@ tbody tr:hover {
   color: #777;
   margin-top: 16px;
 }
+
+.btn:disabled {
+  background-color: #b8c2cf;
+  cursor: not-allowed;
+}
