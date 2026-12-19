@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,7 +46,7 @@ public class RregullService {
 
     public List<RregullDTO> listoRregullat() {
         List<RregullDTO> rezultati = new ArrayList<>();
-        for (RregullPrioriteti rregulli : rregullRepository.findAll()) {
+        for (RregullPrioriteti rregulli : rregullRepository.findAll(Sort.by("prioriteti"))) {
             rezultati.add(neDTO(rregulli));
         }
         return rezultati;
