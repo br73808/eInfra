@@ -54,7 +54,7 @@ public class KoordinimService {
         for (PunimDTO tjetri : punimetESegmentit) {
             boolean kaKonflikt = false;
             for (Konflikt k : ekzistuesit) {
-                if (k.getPunimIds().contains(tjetri.getId())) {
+            if (k.getPunimIds().contains(tjetri.getId()) && k.getStatusi() != StatusiKonfliktit.I_ZGJIDHUR) {
                     kaKonflikt = true;
                 }
             }
