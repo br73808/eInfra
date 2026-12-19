@@ -174,6 +174,24 @@ function PaneliKoordinatorit() {
       )
     }
 
+        let tePahapura = 0
+    for (const konflikti of konfliktet) {
+      if (konflikti.statusi === 'I_ZBULUAR') {
+        tePahapura = tePahapura + 1
+      }
+    }
+
+    let paralajmerimi = null
+    let vendimiIBllokuar = false
+    if (tePahapura > 0) {
+      paralajmerimi = (
+        <p className="error">
+          Ka {tePahapura} konflikt(e) të pahapura. Hapini para se të aprovoni ose refuzoni punimin.
+        </p>
+      )
+      vendimiIBllokuar = true
+    }
+
     shqyrtimi = (
       <div className="shqyrtimi">
         <h3>Shqyrtimi i punimit {zgjedhuri.id}: {zgjedhuri.pershkrimi}</h3>
@@ -181,7 +199,8 @@ function PaneliKoordinatorit() {
         
         <div className="vendimi">
           <h3>Vendimi</h3>
-          <button className="btn" onClick={aprovo}>Aprovo</button>
+          {paralajmerimi}
+          <button className="btn" onClick={aprovo} disabled={vendimiIBllokuar}>Aprovo</button>
 
           <label>Arsyeja e refuzimit</label>
           <textarea
@@ -190,7 +209,7 @@ function PaneliKoordinatorit() {
             onChange={(e) => setArsyeja(e.target.value)}
             placeholder="p.sh. Datat përplasen me punimet e ujësjellësit"
           />
-          <button className="btn btn-refuzo" onClick={refuzo}>Refuzo</button>
+           <button className="btn btn-refuzo" onClick={refuzo} disabled={vendimiIBllokuar}>Refuzo</button>
         </div>
       </div>
     )
