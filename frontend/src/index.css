@@ -394,3 +394,10 @@ tbody tr:hover {
   width: 160px;
   margin: 0 auto 8px;
 }
+
+.njoftim .btn {
+  margin-top: 0;
+  margin-left: 16px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
