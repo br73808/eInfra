@@ -10,6 +10,9 @@ export async function thirrApi(rruga, opsionet = {}) {
   if (perdoruesi && perdoruesi.koordinatorId) {
     headers['X-Koordinator-Id'] = perdoruesi.koordinatorId
   }
+  if (perdoruesi && perdoruesi.roli) {
+    headers['X-Roli'] = perdoruesi.roli
+  }
 
   const pergjigjja = await fetch(`${API_URL}${rruga}`, {
     ...opsionet,
