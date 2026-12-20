@@ -34,7 +34,7 @@ public class KycjaService {
         return te;
     }
 
-    private String enkripto(String fjalekalimi) {
+    public String enkripto(String fjalekalimi) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] hash = md.digest(fjalekalimi.getBytes(StandardCharsets.UTF_8));

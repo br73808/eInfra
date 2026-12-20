@@ -25,4 +25,5 @@ INSERT IGNORE INTO perdorues (id, email, fjalekalimi, roli, institucion_id, koor
 (2, 'ujesjellesi@einfra.example', '5df16a3f53aeac523cb35ec9ad31478bf7203dac5bcbe71ca5e2efe713b81fee', 'INSTITUCION', 2, NULL),
 (3, 'energjia@einfra.example', 'b3dcf1bb77c11e1e1a8b9b422e88553786facb7509e6d015df3ef475ffcf2d69', 'INSTITUCION', 3, NULL),
 (4, 'telekomi@einfra.example', 'd1baddc4c06fcae7adfbcebf3dd7453e1c56176a605b71fdd05ade0a1ab53ac5', 'INSTITUCION', 4, NULL),
-(5, 'koordinatori@einfra.example', 'bdd8526dea37e798f108d132ba3da994665a1c74e0559ce9c71162e4cc06c592', 'KOORDINATOR', NULL, 1);
+(5, 'koordinatori@einfra.example', 'bdd8526dea37e798f108d132ba3da994665a1c74e0559ce9c71162e4cc06c592', 'KOORDINATOR', NULL, 1),
+(6, 'admin@einfra.example', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'ADMIN', NULL, NULL);
