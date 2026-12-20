@@ -23,6 +23,7 @@ function Kycja({ onKycja }) {
   }
 
   return (
+    <div className="faqja">
     <div className="kycja">
             <img src="/images/logo.png" alt="eInfra" className="kycja-logo" />
       <p>Sistemi për koordinimin e punimeve infrastrukturore</p>
@@ -48,6 +49,11 @@ function Kycja({ onKycja }) {
         <p className="error">{gabimi}</p>
         <p className="shenim">Llogaritë e institucioneve dhe të koordinatorëve krijohen nga administratori i sistemit.</p>
       </form>
+    </div>
+
+          <footer className="footer footer-kycja">
+        eInfra · Dizajni i Sistemit të Softuerit · Kolegji UBT, 2026
+      </footer>
     </div>
   )
 }
