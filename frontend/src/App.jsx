@@ -77,7 +77,7 @@ function App() {
   }
 
   return (
-    <div>
+    <div className="faqja">
       <header className="header">
         <div className="perdoruesi">
           <span>{perdoruesi.email}</span>
@@ -94,6 +94,13 @@ function App() {
       <main className="content">
         {content}
       </main>
+      <main className="content">
+        {content}
+      </main>
+
+      <footer className="footer">
+        eInfra · Dizajni i Sistemit të Softuerit · Kolegji UBT, 2026
+      </footer>
     </div>
   )
 }
