@@ -59,6 +59,21 @@ function Perdoruesit() {
     }
   }
 
+  async function fshi(id, email) {
+    if (!window.confirm('A jeni i sigurt që doni ta fshini ' + email + '?')) {
+      return
+    }
+    setMesazhi('')
+    setGabimi('')
+    try {
+      await thirrApi('/perdoruesit/' + id, { method: 'DELETE' })
+      setMesazhi('Përdoruesi u fshi.')
+      ngarko()
+    } catch (err) {
+      setGabimi(err.message)
+    }
+  }
+  
   let fushaId
   if (roli === 'INSTITUCION') {
     fushaId = (
@@ -104,6 +119,7 @@ function Perdoruesit() {
             <th>Roli</th>
             <th>Institucioni</th>
             <th>Koordinatori</th>
+            <th>Veprimi</th>
           </tr>
         </thead>
         <tbody>
@@ -114,6 +130,11 @@ function Perdoruesit() {
               <td>{p.roli}</td>
               <td>{p.institucionId}</td>
               <td>{p.koordinatorId}</td>
+              <td>
+                <button className="btn btn-tabele btn-refuzo" onClick={() => fshi(p.id, p.email)}>
+                  Fshi
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
