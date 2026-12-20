@@ -65,6 +65,21 @@ public class PerdoruesService {
         return neDTO(iRuajtur);
     }
 
+     @Transactional
+    public void fshiPerdorues(Long id, String roli) {
+        kontrolloAdminin(roli);
+
+        Perdorues perdoruesi = perdoruesRepository.findById(id).orElse(null);
+        if (perdoruesi == null) {
+            throw new IllegalArgumentException("Përdoruesi nuk u gjet.");
+        }
+        if (perdoruesi.getRoli() == Roli.ADMIN) {
+            throw new IllegalArgumentException("Administratori nuk mund të fshihet.");
+        }
+
+        perdoruesRepository.delete(perdoruesi);
+    }
+    
     private void kontrolloAdminin(String roli) {
         if (!"ADMIN".equals(roli)) {
             throw new IllegalArgumentException("Vetëm administratori mund t'i menaxhojë përdoruesit.");
