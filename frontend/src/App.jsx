@@ -94,9 +94,6 @@ function App() {
       <main className="content">
         {content}
       </main>
-      <main className="content">
-        {content}
-      </main>
 
       <footer className="footer">
         eInfra · Dizajni i Sistemit të Softuerit · Kolegji UBT, 2026
